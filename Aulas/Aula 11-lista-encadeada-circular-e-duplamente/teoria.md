@@ -31,8 +31,8 @@ Na seguinte função, o início (li) sempre aponta para o último elemento inser
 
 ```c
 Lista* insere(Lista* li, int info){
-    Lista* no = (Lista*) malloc(sizeof(Lista*));
-    no->info = n;
+    Lista* no = (Lista*) malloc(sizeof(Lista));
+    no->info = info;
     no->prox = NULL;
 
     if (li == NULL){
@@ -57,6 +57,7 @@ void imprime(Lista* li){
         return;
     }
 
+    // Com while
     aux = aux->prox;
     while (aux != li){
         printf("%d ", aux->info);
@@ -67,7 +68,7 @@ void imprime(Lista* li){
 
     // com do while
     do {
-        printf("%d ");
+        printf("%d ", aux->info);
         aux = aux->prox;
     } while (aux != li)
 }
@@ -90,17 +91,92 @@ Lista* busca(Lista* li, int info){
 }
 ```
 
-## Removendo de uma lista com um único:
+## Removendo de uma lista com um único elemento:
 
 free na lista e atribui NULL;
 
 ## Removendo um específico.
 
+```c
+Lista* removeC(Lista* li, int info){
+    Lista* ant = NULL;
+    Lista* p = li;
+    int achou = 0;
+
+    if (p == NULL) return NULL;
+
+    do {
+        ant = p;
+        p = p->prox;
+        if (p->info == info){
+            achou = 1;
+            break;
+        }
+    } while (p != li);
+
+    if (!achou) { return li; }
+    else {
+        if (p->prox == p) {
+            free(p);
+            return NULL;
+        }
+
+        if (p == li){
+            ant->prox = p->prox;
+            li = ant;
+        } else {
+            ant->prox = p->prox;
+        }
+
+        free(p);
+        return li;
+    }
+}
+
 ```
-Irei trazer o exemplo depois;
+
+## Removendo a Lista inteira:
+
+```c
+Lista* freeListaC(Lista* li){
+    if (li == NULL) return NULL;
+
+    Lista* atual = li->prox;
+    li->prox = NULL; // Transforma em uma lista encadeada simples;
+
+    while (atual != NULL){
+        Lista* aux = atual->prox;
+        free(atual);
+        atual = aux;
+    }
+
+    return atual; // Retorna NULL
+}
 ```
 
 
 # Lista duplamente encadeada:
 
 É uma lista encadeada em que há um ponteiro para o anterior.
+
+## Struct de uma lista duplamente encadeada:
+
+```c
+typedef struct listaD {
+    int info;
+    Lista* prox;
+    Lista* ant;
+}ListaD;
+```
+
+> **E para a lista circular duplamente encadeada?**   
+> Exatamente a mesma estrutura
+
+<br>
+
+## Vantagens das listas:
+
+- Maior flexibilidade;
+- Conjunto com tamanho variável, pode crescer ou diminuir conforme o sistema necessite;
+- Evita desperdício de memória;
+- Elementos podem ser removidos e inseridos em posições específicas.

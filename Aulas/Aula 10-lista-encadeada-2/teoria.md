@@ -13,7 +13,7 @@ void append_last(Lista* li, int data){
     // O último é aquele cujp prox é NULL;
     while (no->prox != NULL) no = no->prox;
     
-    Lista* new_no = (Lista*)malloc(sizeof(Lista*));
+    Lista* new_no = (Lista*)malloc(sizeof(Lista));
 
     // Definindo dados do novo nó
     new_no->prox = NULL;
