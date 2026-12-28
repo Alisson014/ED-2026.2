@@ -114,6 +114,24 @@ Lista* get_item(Lista* li, int index){
     return no;
 }
 
+// Removendo elementos
+
+Lista* remove(Lista* li, int index){
+    Lista* ant = NULL;
+    Lista* pro = li;
+
+    int cont = 0;
+
+    while (pro != NULL && cont < index){
+        if (cont == index){
+            Lista* no = pro;
+        }
+    }
+}
+
+
+
+
 int main(void){
 
     Lista* li = init();
@@ -132,8 +150,19 @@ int main(void){
     print_lista(li);
 
     Lista* getted_no = get_item(li, 3);
+    
+    printf("\n");
+    printf("Buscando um item (3): %d\n", getted_no->data);
+    
+    printf("\n");
+    printf("Removendo elementos\n");
+    
+    printf("Primeiro elemento removido:\n");
+    li = remove(li, 0);
+    print_lista(li);
 
-    printf("get item: %d\n", getted_no->data);
+    printf("\n");
+    
 
     return 0;
 }

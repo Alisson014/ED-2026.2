@@ -66,3 +66,10 @@ Utiliza duas funções:
 - **Mediana de três:** entre o primeiro, o do meio e o último.
 - **Pivô central** usar a posição central.
 
+# Ordenação de Vetor de struct
+
+## Relembrando:
+- A ordenação é baseaa em uma chave
+- A chave de ordenação é o campo do item utilizado.
+
+_**Resumo:** você defini um campo que servirá como chave para ordenar os elementos_
